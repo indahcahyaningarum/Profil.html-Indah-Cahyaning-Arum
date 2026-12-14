@@ -131,15 +131,17 @@
 
                 <section id="pesan-form" class="kartu">
                     <h2>Kirim Pesan</h2>
-                    <form action="/submit" method="POST">
+                    <form id="form-kontak" action="/submit" method="POST" novalidate>
                         <div class="baris-form">
                             <div class="kolom-form">
                                 <label for="nama">Nama</label>
-                                <input type="text" id="nama" name="nama" placeholder="Nama lengkap Anda" required>
+                                <input type="text" id="nama" name="nama" placeholder="Nama lengkap Anda" aria-describedby="error-nama">
+                                <small class="error" id="error-nama" aria-live="polite"></small>
                             </div>
                             <div class="kolom-form">
                                 <label for="email">Email</label>
-                                <input type="email" id="email" name="email" placeholder="email@example.com" required>
+                                <input type="text" id="email" name="email" placeholder="email@example.com" aria-describedby="error-email">
+                                <small class="error" id="error-email" aria-live="polite"></small>
                             </div>
                         </div>
 
@@ -150,8 +152,11 @@
 
                         <div class="kolom-form">
                             <label for="pesan">Pesan</label>
-                            <textarea id="pesan" name="pesan" rows="5" placeholder="Tulis pesan Anda di sini..."></textarea>
+                            <textarea id="pesan" name="pesan" rows="5" placeholder="Tulis pesan Anda di sini..." aria-describedby="error-pesan"></textarea>
+                            <small class="error" id="error-pesan" aria-live="polite"></small>
                         </div>
+
+                        <p class="status-form" id="status-form" role="status" hidden></p>
 
                         <button type="submit">
                             <svg class="ikon" aria-hidden="true"><use href="#i-send"></use></svg>
@@ -174,5 +179,6 @@
 
     </div>
 
+    <script src="js/script.js"></script>
 </body>
 </html>
