@@ -7,6 +7,8 @@
     --krem-kartu: #fffaf3;
     --garis: #e3c9ac;
     --teks: #3b2a20;
+    --error: #b3261e;
+    --sukses: #2e6b3a;
 }
 
 * {
@@ -40,14 +42,15 @@ h1, h2, h3 {
     stroke-linejoin: round;
 }
 
+/* ---------- Layout grid ---------- */
 .layout {
     display: grid;
     grid-template-columns: 1fr 3fr;
     grid-template-rows: auto 1fr auto;
     grid-template-areas:
-        "header  header"
-        "sidebar content"
-        "footer  footer";
+        "header header"
+        "sidebar konten"
+        "footer footer";
     gap: 20px;
     max-width: 1200px;
     margin: 20px auto;
@@ -57,22 +60,12 @@ h1, h2, h3 {
     border-radius: 16px;
 }
 
-header#header-utama {
-    grid-area: header;
-}
+header#header-utama { grid-area: header; }
+aside               { grid-area: sidebar; }
+main                { grid-area: konten; }
+footer#kontak       { grid-area: footer; }
 
-aside {
-    grid-area: sidebar;
-}
-
-main {
-    grid-area: content;
-}
-
-footer#kontak {
-    grid-area: footer;
-}
-
+/* ---------- Header ---------- */
 header#header-utama {
     display: flex;
     flex-direction: column;
@@ -130,6 +123,7 @@ nav a:focus-visible {
     text-decoration: underline;
 }
 
+/* ---------- Sidebar ---------- */
 aside {
     display: flex;
     flex-direction: column;
@@ -139,6 +133,7 @@ aside {
     padding: 20px;
 }
 
+/* ---------- Kartu ---------- */
 .kartu {
     background-color: var(--krem-kartu);
     border: 1px solid var(--garis);
@@ -181,8 +176,10 @@ main {
     display: flex;
     flex-direction: column;
     gap: 20px;
+    min-width: 0;
 }
 
+/* ---------- Keahlian ---------- */
 .daftar-keahlian {
     display: flex;
     flex-wrap: wrap;
@@ -219,6 +216,7 @@ aside .daftar-keahlian li {
     font-size: 0.9rem;
 }
 
+/* ---------- Tentang ---------- */
 .tentang-isi {
     display: flex;
     gap: 24px;
@@ -229,6 +227,7 @@ aside .daftar-keahlian li {
 .tentang-isi img {
     border-radius: 14px;
     height: auto;
+    max-width: 100%;
 }
 
 .tentang-teks {
@@ -248,8 +247,10 @@ aside .daftar-keahlian li {
 
 .baris-ganda .kartu {
     flex: 1 1 320px;
+    min-width: 0;
 }
 
+/* ---------- Tabel ---------- */
 table {
     width: 100%;
     border-collapse: collapse;
@@ -272,6 +273,7 @@ tr:first-child th {
     text-align: center;
 }
 
+/* ---------- Multimedia ---------- */
 video {
     display: block;
     width: 100%;
@@ -286,6 +288,7 @@ audio {
     max-width: 480px;
 }
 
+/* ---------- Form ---------- */
 form {
     display: flex;
     flex-direction: column;
@@ -339,6 +342,45 @@ textarea {
     resize: vertical;
 }
 
+/* Pesan error & status validasi */
+small.error {
+    display: block;
+    min-height: 1.2em;          /* ruang tetap agar layout tidak melompat */
+    font-size: 0.82rem;
+    line-height: 1.2;
+    color: var(--error);
+}
+
+input.tidak-valid,
+textarea.tidak-valid {
+    border-color: var(--error);
+    background-color: #fff6f5;
+}
+
+input.tidak-valid:focus,
+textarea.tidak-valid:focus {
+    outline-color: var(--error);
+}
+
+input.valid,
+textarea.valid {
+    border-color: var(--sukses);
+}
+
+.status-form {
+    margin: 0;
+    padding: 10px 12px;
+    border-left: 4px solid var(--sukses);
+    border-radius: 6px;
+    background-color: #e8f3ea;
+    color: var(--sukses);
+    font-weight: 500;
+}
+
+.status-form[hidden] {
+    display: none;
+}
+
 button {
     display: flex;
     align-items: center;
@@ -364,6 +406,7 @@ button:focus-visible {
     outline-offset: 2px;
 }
 
+/* ---------- Footer ---------- */
 footer#kontak {
     background-color: var(--coklat-header);
     color: #ffffff;
@@ -401,13 +444,14 @@ footer#kontak a {
     color: #f3d9bd;
 }
 
+/* ---------- Responsif ---------- */
 @media (max-width: 720px) {
     .layout {
         grid-template-columns: 1fr;
         grid-template-areas:
             "header"
             "sidebar"
-            "content"
+            "konten"
             "footer";
         margin: 0;
         border-radius: 0;
